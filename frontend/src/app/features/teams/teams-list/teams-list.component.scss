@@ -1,0 +1,97 @@
+:host {
+  display: block;
+  padding: calc(var(--spacing-unit) * 3);
+  max-width: 960px;
+  margin: 0 auto;
+
+  h1 {
+    margin-top: 0;
+  }
+
+  .spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid var(--color-border);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    margin: 48px auto;
+  }
+
+  .error-box {
+    text-align: center;
+    padding: calc(var(--spacing-unit) * 4);
+    border: 1px solid #fca5a5;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+
+    button {
+      margin-top: calc(var(--spacing-unit) * 2);
+      padding: 8px 20px;
+      border: 1px solid var(--color-primary);
+      border-radius: 6px;
+      background: var(--color-primary);
+      color: #fff;
+      cursor: pointer;
+      font-size: 0.9rem;
+
+      &:hover {
+        opacity: 0.9;
+      }
+    }
+  }
+
+  .team-cards {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: calc(var(--spacing-unit) * 2);
+    grid-template-columns: 1fr;
+
+    @media (min-width: 600px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 900px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card {
+      display: block;
+      padding: calc(var(--spacing-unit) * 2);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      color: inherit;
+      transition:
+        border-color 0.15s,
+        background 0.15s;
+
+      &:hover {
+        border-color: var(--color-primary);
+        background: #f8fafc;
+        text-decoration: none;
+      }
+    }
+
+    .name {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .sport,
+    .members {
+      display: block;
+      color: var(--color-muted);
+      font-size: 0.875rem;
+    }
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

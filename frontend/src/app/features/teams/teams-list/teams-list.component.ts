@@ -1,33 +1,40 @@
 import { Component } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { BehaviorSubject, catchError, finalize, of, switchMap } from 'rxjs';
 import { TeamsService } from '../../../core/services/teams.service';
 import { Team } from '../../../core/models/team.model';
 
 @Component({
   selector: 'app-teams-list',
   standalone: true,
-  imports: [RouterLink],
+  imports: [AsyncPipe, RouterLink],
   templateUrl: './teams-list.component.html',
-  styleUrl: './teams-list.component.css',
+  styleUrl: './teams-list.component.scss',
 })
 export class TeamsListComponent {
-  teams: Team[] = [];
-  loaded = false;
+  private readonly load$ = new BehaviorSubject<void>(undefined);
+
+  loading = true;
   error: string | null = null;
+
+  readonly teams$ = this.load$.pipe(
+    switchMap(() => {
+      this.loading = true;
+      this.error = null;
+      return this.teamsService.getTeams().pipe(
+        catchError(() => {
+          this.error = 'Failed to load teams.';
+          return of([] as Team[]);
+        }),
+        finalize(() => (this.loading = false)),
+      );
+    }),
+  );
 
   constructor(private teamsService: TeamsService) {}
 
-  ngOnInit(): void {
-    this.teamsService.getTeams().subscribe({
-      next: (data) => {
-        this.teams = data;
-        this.loaded = true;
-        this.error = null;
-      },
-      error: () => {
-        this.loaded = true;
-        this.error = 'Failed to load teams.';
-      },
-    });
+  retry(): void {
+    this.load$.next();
   }
 }

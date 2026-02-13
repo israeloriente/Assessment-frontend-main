@@ -1,10 +1,13 @@
-<div class="teams-list">
-  <h1>Teams</h1>
+<h1>Teams</h1>
 
-  @if (!loaded) {
-    <p>Loading teams…</p>
+@if (teams$ | async; as teams) {
+  @if (loading) {
+    <div class="spinner"></div>
   } @else if (error) {
-    <p class="error">{{ error }}</p>
+    <div class="error-box">
+      <p>{{ error }}</p>
+      <button (click)="retry()">Retry</button>
+    </div>
   } @else {
     <ul class="team-cards">
       @for (team of teams; track team.id) {
@@ -15,7 +18,11 @@
             <span class="members">{{ team.memberCount }} members</span>
           </a>
         </li>
+      } @empty {
+        <p class="empty">No teams found.</p>
       }
     </ul>
   }
-</div>
+} @else {
+  <div class="spinner" role="status"></div>
+}
